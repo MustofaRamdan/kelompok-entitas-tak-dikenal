@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+  --primary-color: #ffffff;
+  --secondary-color: #f0f0f0;
+  --accent-color: #6495ED; /* Cornflower Blue */
+  --text-color: #FFFFFF;   /* White text for dark background */
+  --bg-grad-start: #1e3c72; /* Dark Blue */
+  --bg-grad-end: #2a5298;   /* Lighter Blue */
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(45deg, var(--bg-grad-start), var(--bg-grad-end));
+  color: var(--text-color);
+  overflow: hidden; /* Hide scrollbars from page transitions */
+}
+
+#root {
+  width: 100%;
+  max-width: 800px;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px; /* For 3D animations */
+}
