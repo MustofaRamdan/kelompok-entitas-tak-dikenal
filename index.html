@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mind Map Elips Interaktif</title>
+  <style>
+    body{margin:0;font-family:Segoe UI,Arial,Helvetica,sans-serif;
+         background:linear-gradient(135deg,#1e3c72,#2a5298);color:#fff}
+    header{text-align:center;padding:20px;font-size:2em;
+           background:rgba(0,0,0,.3)}
+    .mindmap{display:flex;flex-direction:column;align-items:center;padding:20px}
+    .node{background:rgba(255,255,255,.15);border:1px solid #fff;
+          border-radius:12px;margin:10px;padding:15px 20px;max-width:600px;
+          cursor:pointer;transition:.3s}
+    .node:hover{background:rgba(255,255,255,.3)}
+    .children{display:none;padding-left:30px;border-left:2px dashed #fff;
+              margin-left:20px}
+    .children.show{display:block;animation:fadeIn .4s}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(-10px)}
+                      to{opacity:1;transform:translateY(0)}}
+    .canvas-row{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+    canvas{border:1px solid #ccc;border-radius:8px;background:#fff}
+    .canvas-label{margin:6px 0 10px;font-size:14px;color:#fff}
+    .team-info{background:rgba(255,255,255,.15);border:1px solid #fff;border-radius:12px;margin:20px auto;padding:20px;max-width:600px;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,0.2)}
+    .team-info h2{margin-top:0;font-weight:500}
+    .team-info ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px}
+    .team-info li{background:rgba(0,0,0,.2);padding:8px 15px;border-radius:8px;transition:all .3s ease}
+    .team-info li:hover{transform:translateY(-3px);box-shadow:0 4px 10px rgba(0,0,0,0.3)}
+  </style>
+</head>
+<body>
+  <header>Mind Map Materi Elips</header>
+
+  <div class="team-info">
+    <h2>Kelompok Entitas Tak Dikenal</h2>
+    <ul>
+      <li>Rafif Fathi Rayyan</li>
+      <li>Rakha Dhirgam Ahmania</li>
+      <li>Naufal Rafi Abdillah</li>
+      <li>Shiddiq A</li>
+      <li>Jeremiah Sung</li>
+      <li>Agung</li>
+    </ul>
+  </div>
+
+  <div class="mindmap">
+    <!-- 1. Definisi -->
+    <div class="node" onclick="toggle(this)">1. Definisi Elips
+      <div class="children">
+        <div class="node">• Tempat kedudukan titik-titik yang jumlah jaraknya ke dua titik tetap (fokus) selalu konstan.</div>
+        <div class="node">• Memiliki dua sumbu simetri: sumbu mayor (panjang) dan sumbu minor (pendek).</div>
+      </div>
+    </div>
+
+    <!-- 2. Unsur-Unsur -->
+    <div class="node" onclick="toggle(this)">2. Unsur-Unsur Elips
+      <div class="children">
+        <div class="node">• Pusat Elips (O)</div>
+        <div class="node">• Fokus (F₁ dan F₂)</div>
+        <div class="node">• Sumbu Mayor (panjang = 2a)</div>
+        <div class="node">• Sumbu Minor (panjang = 2b)</div>
+        <div class="node">• Jarak fokus ke pusat: c, dengan c² = a² – b²</div>
+        <div class="node">• Eksentrisitas: e = c/a  (0 &lt; e &lt; 1)</div>
+        <div class="node">• Titik Puncak: A₁(-a,0), A₂(a,0), B₁(0,-b), B₂(0,b)</div>
+        <div class="node">• Latus Rektum: panjang = 2b²/a</div>
+      </div>
+    </div>
+
+    <!-- 3. Jenis-Jenis Elips (gambar) -->
+    <div class="node" onclick="toggle(this)">3. Jenis-Jenis Elips
+      <div class="children">
+        <div class="canvas-row">
+          <div>
+            <canvas id="horizontal" width="260" height="180"></canvas>
+            <div class="canvas-label">Elips Horizontal (a > b)</div>
+          </div>
+          <div>
+            <canvas id="vertical" width="260" height="180"></canvas>
+            <div class="canvas-label">Elips Vertikal (b > a)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 & 5 Persamaan pusat (0,0) -->
+    <div class="node" onclick="toggle(this)">4 & 5. Persamaan Elips Pusat di (0,0)
+      <div class="children">
+        <div class="node">• Horizontal: x²/a² + y²/b² = 1 (a &gt; b)</div>
+        <div class="node">• Vertikal: x²/b² + y²/a² = 1 (b &gt; a)</div>
+      </div>
+    </div>
+
+    <!-- 6 Persamaan pusat (h,k) -->
+    <div class="node" onclick="toggle(this)">6. Persamaan Elips Pusat di (h,k)
+      <div class="children">
+        <div class="node">• Horizontal: (x-h)²/a² + (y-k)²/b² = 1</div>
+        <div class="node">• Vertikal: (x-h)²/b² + (y-k)²/a² = 1</div>
+      </div>
+    </div>
+
+    <!-- 7 Kedudukan Titik & Garis -->
+    <div class="node" onclick="toggle(this)">7. Kedudukan Titik & Garis terhadap Elips
+      <div class="children">
+        <div class="node">• Titik P(x₀,y₀) terhadap x²/a² + y²/b² = 1
+          <div class="children">
+            <div class="node">Di dalam → x₀²/a² + y₀²/b² &lt; 1</div>
+            <div class="node">Di atas → x₀²/a² + y₀²/b² = 1</div>
+            <div class="node">Di luar → x₀²/a² + y₀²/b² &gt; 1</div>
+          </div>
+        </div>
+        <div class="node">• Garis y = mx + c → Diskriminan D = a²m² + b² – c²
+          <div class="children">
+            <div class="node">D &gt; 0 → memotong dua titik</div>
+            <div class="node">D = 0 → menyinggung</div>
+            <div class="node">D &lt; 0 → tidak memotong</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 Garis Singgung di titik pada elips -->
+    <div class="node" onclick="toggle(this)">8. Garis Singgung di Titik pada Elips
+      <div class="children">
+        <div class="node">• Pusat (0,0): x₁x/a² + y₁y/b² = 1</div>
+        <div class="node">• Pusat (h,k): (x₁-h)(x-h)/a² + (y₁-k)(y-k)/b² = 1</div>
+      </div>
+    </div>
+
+    <!-- 9 Garis Singgung dari titik luar -->
+    <div class="node" onclick="toggle(this)">9. Garis Singgung melalui Titik di Luar
+      <div class="children">
+        <div class="node">• Titik di luar (x₀,y₀) → persamaan polar: x₀x/a² + y₀y/b² = 1</div>
+        <div class="node">• Titik singgung diperoleh dari irisan polar dengan elips.</div>
+      </div>
+    </div>
+
+    <!-- 10 Garis Singgung dg gradien m -->
+    <div class="node" onclick="toggle(this)">10. Garis Singgung dengan Gradien m
+      <div class="children">
+        <div class="node">• Pusat (0,0): y = mx ± √(a²m² + b²)</div>
+        <div class="node">• Pusat (h,k): (y-k) = m(x-h) ± √(a²m² + b²)</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* --- Toggle sub-topik --- */
+    function toggle(el){
+      const kids = el.querySelector('.children');
+      kids.classList.toggle('show');
+    }
+
+    /* --- Fungsi gambar elips --- */
+    function drawEllipse(ctx, cx, cy, rx, ry, color){
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, 2 * Math.PI);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+    function drawDot(ctx, x, y, r, color){
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, 2 * Math.PI);
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+
+    /* --- Gambar Horizontal --- */
+    const hCan = document.getElementById('horizontal');
+    const hCtx = hCan.getContext('2d');
+    drawEllipse(hCtx, 130, 90, 100, 60, '#d9534f'); // elips
+    drawDot(hCtx, 130, 90, 4, '#5cb85c');           // pusat
+    drawDot(hCtx, 80, 90, 3, '#f0ad4e');           // fokus kiri
+    drawDot(hCtx, 180, 90, 3, '#f0ad4e');          // fokus kanan
+
+    /* --- Gambar Vertikal --- */
+    const vCan = document.getElementById('vertical');
+    const vCtx = vCan.getContext('2d');
+    drawEllipse(vCtx, 130, 90, 60, 100, '#0275d8'); // elips
+    drawDot(vCtx, 130, 90, 4, '#5cb85c');           // pusat
+    drawDot(vCtx, 130, 40, 3, '#f0ad4e');           // fokus atas
+    drawDot(vCtx, 130, 140, 3, '#f0ad4e');          // fokus bawah
+  </script>
+</body>
+</html>
